@@ -1,0 +1,66 @@
+## Luhm algorythm
+
+while True:
+    
+    beginning_numbers = ["4", "5","37", " 6"] #python list 
+    single_digits = [] #list will store single digit value from card 
+
+    def Valid(number ): #validate the card itself   
+       if number[0] not in beginning_numbers: #see if stating number isn't on list
+           return False
+       elif not len(number) >= 13 and not len(number) <=16 : #card length 
+           return False
+       else: 
+            sum = double_even_numbers(number) + odd_numbers(number)
+            if sum % 10 ==0:
+                return True
+            else:
+                return False
+    "||||||||||||||||||||||||||||||||||||||||||||||||" 
+    #function for numbers divisible by 2,4,6- from right to left     
+    def double_even_numbers(number): 
+        sum = 0
+        for digit in reversed(range(len(number))): #seeing digit on the card by decrementing  
+
+           if digit % 2 ==0: #see if digit on card [index] in divisible by 2 
+               value = int(number [digit] * 2) #converting card digit from string to int 
+
+               single_digits.append(int(getTheDigit(value)))
+    
+        for digit in range(len(number)):
+           sum += int(number[digit])
+        return sum 
+
+    "||||||||||||||||||||||||||||||||||||||||||||||||||||" 
+    def odd_numbers(number):    
+        sum = 0
+        for digit in reversed(range(len(number))):
+
+            if digit % 2 !=0 :
+                sum += int(number[digit])
+            return sum
+
+    def getTheDigit(number):
+    
+        number = str(number)
+        if getSize(number) == 2:
+            number1 = number[0]
+            number2 = number[1]
+
+            return int( number1)* int(number2)
+        else:
+            return number
+    "|||||||||||||||||||||||||||||||||||||||||||||||||||||||"
+
+    def getSize(n): 
+        return len(n)
+
+########################################
+    the_card = input("Slide your card\n")
+    the_card.replace(" ", "") #remove blank space  
+
+    if Valid(number= the_card): 
+        print("valid card\n")
+
+    else:
+        print("Card not valid\n")
